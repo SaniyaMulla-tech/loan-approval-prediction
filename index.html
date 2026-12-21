@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approval Predictor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            color: #243047;
+        }
+
+        header {
+            background: #172b4d;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd4e0;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #176b87;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #12536b;
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 25px;
+            padding: 15px;
+            background: #eaf4f7;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Loan Approval Predictor</h1>
+    <p>Machine Learning Based Loan Prediction System</p>
+</header>
+
+<div class="container">
+
+    <h2>Loan Application Details</h2>
+    <p>Enter your details below to get a model prediction.</p>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Age</label>
+                <input type="number" name="person_age" min="1" required>
+            </div>
+
+            <div>
+                <label>Gender</label>
+                <select name="person_gender" required>
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Education</label>
+                <select name="person_education" required>
+                    <option>High School</option>
+                    <option>Associate</option>
+                    <option>Bachelor</option>
+                    <option>Master</option>
+                    <option>Doctorate</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Annual Income</label>
+                <input type="number" name="person_income" min="0" required>
+            </div>
+
+            <div>
+                <label>Employment Experience (Years)</label>
+                <input type="number" name="person_emp_exp" min="0" required>
+            </div>
+
+            <div>
+                <label>Home Ownership</label>
+                <select name="person_home_ownership" required>
+                    <option>RENT</option>
+                    <option>OWN</option>
+                    <option>MORTGAGE</option>
+                    <option>OTHER</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Loan Amount</label>
+                <input type="number" name="loan_amnt" min="0" required>
+            </div>
+
+            <div>
+                <label>Loan Intent</label>
+                <select name="loan_intent" required>
+                    <option>PERSONAL</option>
+                    <option>EDUCATION</option>
+                    <option>MEDICAL</option>
+                    <option>VENTURE</option>
+                    <option>HOMEIMPROVEMENT</option>
+                    <option>DEBTCONSOLIDATION</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Loan Interest Rate (%)</label>
+                <input type="number" step="any" name="loan_int_rate" min="0" required>
+            </div>
+
+            <div>
+                <label>Loan Percent Income</label>
+                <input type="number" step="any" name="loan_percent_income" min="0" required>
+            </div>
+
+            <div>
+                <label>Credit History Length (Years)</label>
+                <input type="number" step="any" name="cb_person_cred_hist_length" min="0" required>
+            </div>
+
+            <div>
+                <label>Credit Score</label>
+                <input type="number" name="credit_score" min="0" required>
+            </div>
+
+            <div>
+                <label>Previous Loan Defaults</label>
+                <select name="previous_loan_defaults_on_file" required>
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">Check Loan Prediction</button>
+
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            {{ prediction }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
